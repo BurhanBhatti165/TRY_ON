@@ -1,0 +1,5 @@
+datasets>=2.19
+sentence-transformers>=3.0
+pillow
+numpy
+gradio

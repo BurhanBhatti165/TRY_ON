@@ -1,0 +1,349 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Light Mode
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --background:    #faf5ff;
+  --foreground:    #1e1b4b;
+  --surface:       #ffffff;
+  --surface-2:     #f3f0ff;
+  --primary:       #7c3aed;
+  --primary-glow:  rgba(124, 58, 237, 0.35);
+  --on-primary:    #ffffff;
+  --secondary:     #a78bfa;
+  --accent:        #e879f9;
+  --accent-glow:   rgba(232, 121, 249, 0.3);
+  --muted:         #eceef9;
+  --border:        #ddd6fe;
+  --border-glass:  rgba(124, 58, 237, 0.18);
+  --destructive:   #dc2626;
+  --ring:          #7c3aed;
+  --hero-bg:       #06020f;
+  --hero-surface:  rgba(255,255,255,0.05);
+  --card-shadow:   0 8px 32px rgba(124,58,237,0.08);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Dark Mode
+   ───────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --background:    #06020f;
+  --foreground:    #f0ebff;
+  --surface:       #110a22;
+  --surface-2:     #1a1030;
+  --primary:       #a78bfa;
+  --primary-glow:  rgba(167, 139, 250, 0.4);
+  --on-primary:    #06020f;
+  --secondary:     #7c3aed;
+  --accent:        #e879f9;
+  --accent-glow:   rgba(232, 121, 249, 0.35);
+  --muted:         #1e1535;
+  --border:        #2d1f52;
+  --border-glass:  rgba(167, 139, 250, 0.12);
+  --destructive:   #f87171;
+  --ring:          #a78bfa;
+  --card-shadow:   0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TAILWIND THEME BRIDGE
+   ───────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface:    var(--surface);
+  --color-surface-2:  var(--surface-2);
+  --color-primary:    var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-secondary:  var(--secondary);
+  --color-accent:     var(--accent);
+  --color-muted:      var(--muted);
+  --color-border:     var(--border);
+  --color-destructive: var(--destructive);
+  --color-ring:       var(--ring);
+  --font-sans:        var(--font-manrope);
+  --font-display:     var(--font-syne);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-syne), var(--font-manrope), sans-serif;
+}
+
+::selection {
+  background: var(--secondary);
+  color: var(--on-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GLASS UTILITIES
+   ───────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .glass-header {
+  background: rgba(6, 2, 15, 0.85);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--card-shadow);
+}
+
+[data-theme="dark"] .glass-card {
+  background: rgba(17, 10, 34, 0.65);
+}
+
+.glass-dark {
+  background: rgba(6, 2, 15, 0.6);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(167,139,250,0.12);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   KEYFRAMES
+   ───────────────────────────────────────────────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aurora-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-14px) rotate(0.6deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0%   { transform: translateY(-5px) rotate(-0.3deg); }
+  50%  { transform: translateY(10px) rotate(0.3deg); }
+  100% { transform: translateY(-5px) rotate(-0.3deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes grain {
+  0%,100% { transform: translate(0, 0); }
+  10%  { transform: translate(-2%, -3%); }
+  20%  { transform: translate(3%,  2%); }
+  30%  { transform: translate(-1%, 4%); }
+  40%  { transform: translate(4%, -1%); }
+  50%  { transform: translate(-3%, 1%); }
+  60%  { transform: translate(2%,  3%); }
+  70%  { transform: translate(-4%,-2%); }
+  80%  { transform: translate(1%, -4%); }
+  90%  { transform: translate(3%,  1%); }
+}
+
+@keyframes scan-line {
+  0%   { top: -5%; }
+  100% { top: 105%; }
+}
+
+@keyframes morph-bg {
+  0%   { background-position: 0% 0%; }
+  33%  { background-position: 100% 100%; }
+  66%  { background-position: 50% 200%; }
+  100% { background-position: 0% 0%; }
+}
+
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 20px var(--primary-glow), 0 0 0px var(--accent-glow); }
+  50%      { box-shadow: 0 0 40px var(--primary-glow), 0 0 60px var(--accent-glow); }
+}
+
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+
+@keyframes tryon-swap {
+  0%,40%  { opacity: 1; transform: translateY(0) scale(1); }
+  45%,55% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  60%,100%{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes connect-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes appear-cascade {
+  from { opacity: 0; transform: scale(0.7) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ANIMATION UTILITY CLASSES
+   ───────────────────────────────────────────────────────────── */
+.animate-rise           { animation: rise 0.6s ease-out both; }
+.animate-float          { animation: float 6s ease-in-out infinite; }
+.animate-float-slow     { animation: float-slow 9s ease-in-out infinite; }
+.animate-marquee        { animation: marquee 28s linear infinite; }
+.animate-glow-pulse     { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-rotate-slow    { animation: rotate-slow 20s linear infinite; }
+.animate-scan           { animation: scan-line 2.5s linear infinite; }
+
+.animate-shimmer-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+.animate-aurora {
+  background-size: 300% 300%;
+  animation: aurora-shift 9s ease infinite;
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--surface-2) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+  border-radius: 8px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-aurora {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 40%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow border button */
+.btn-glow {
+  position: relative;
+  z-index: 0;
+}
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(6px);
+}
+.btn-glow:hover::before { opacity: 0.8; }
+
+/* ─────────────────────────────────────────────────────────────
+   CAROUSEL VIDEO ANIMATIONS
+   ───────────────────────────────────────────────────────────── */
+.demo-slide {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16/9;
+}
+
+.demo-garment {
+  animation: tryon-swap 4s ease-in-out infinite;
+}
+
+.demo-connect-line {
+  stroke-dasharray: 300;
+  animation: connect-draw 1.5s ease-out forwards;
+}
+
+.demo-result-card {
+  animation: appear-cascade 0.5s ease-out both;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLLBAR
+   ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+/* ─────────────────────────────────────────────────────────────
+   REDUCED MOTION
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-float, .animate-float-slow, .animate-marquee,
+  .animate-glow-pulse, .animate-aurora, .animate-shimmer-sweep,
+  .animate-rotate-slow, .animate-scan { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
